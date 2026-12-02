@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seokmin Son — Portfolio</title>
+  <meta name="description" content="Portfolio of Seokmin Son, a computer programming student building web and mobile applications.">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --text: #1c1917;
+      --muted: #57534e;
+      --faint: #a8a29e;
+      --line: #e7e5e4;
+      --accent: #2563eb;
+      --card: #ffffff;
+      --max: 860px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Navigation */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250, 250, 249, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .logo { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.93rem; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 96px 0 72px; }
+    .hero .eyebrow { color: var(--muted); font-size: 0.95rem; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.15; letter-spacing: -0.02em; }
+    .hero h1 span { color: var(--faint); font-weight: 500; font-size: 0.6em; margin-left: 8px; }
+    .hero p.lead { font-size: 1.2rem; color: var(--muted); margin-top: 16px; max-width: 560px; }
+    .hero .actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 500; border: 1px solid var(--line);
+      color: var(--text); background: var(--card);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--text); }
+    .btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
+    .btn.primary:hover { background: #000; }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    section h2 {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted); margin-bottom: 28px; font-weight: 600;
+    }
+    .about p { font-size: 1.08rem; max-width: 680px; }
+
+    /* Projects */
+    .projects { display: grid; gap: 18px; }
+    .project {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 24px 26px; transition: border-color .15s, transform .15s;
+    }
+    .project:hover { border-color: #d6d3d1; transform: translateY(-2px); }
+    .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .project h3 { font-size: 1.18rem; letter-spacing: -0.01em; }
+    .project h3 small { font-weight: 400; color: var(--muted); font-size: 0.85em; }
+    .date { color: var(--faint); font-size: 0.88rem; white-space: nowrap; }
+    .project p { margin-top: 8px; color: var(--muted); }
+    .project .role { margin-top: 10px; color: var(--text); font-size: 0.95rem; }
+    .project .role strong { font-weight: 600; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag {
+      font-size: 0.8rem; padding: 3px 10px; border-radius: 999px;
+      background: #f5f5f4; color: var(--muted); border: 1px solid var(--line);
+    }
+    .project-links { margin-top: 14px; display: flex; gap: 16px; font-size: 0.92rem; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 24px; }
+    .skills dt { font-weight: 600; font-size: 0.95rem; }
+    .skills dd { color: var(--muted); }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 26px; }
+    .item { display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+    .item .when { color: var(--faint); font-size: 0.92rem; padding-top: 2px; }
+    .item h3 { font-size: 1.05rem; }
+    .item .where { color: var(--muted); font-size: 0.93rem; }
+    .item p { margin-top: 6px; color: var(--muted); }
+
+    /* Contact */
+    .contact p { font-size: 1.08rem; max-width: 560px; }
+    .contact-list { list-style: none; margin-top: 22px; display: grid; gap: 10px; }
+    .contact-list li { display: flex; gap: 16px; }
+    .contact-list .label { width: 90px; color: var(--muted); }
+
+    footer { padding: 36px 0 48px; color: var(--faint); font-size: 0.85rem; border-top: 1px solid var(--line); }
+
+    @media (max-width: 640px) {
+      .nav-links { gap: 14px; }
+      .nav-links li.hide-sm { display: none; }
+      .hero { padding: 64px 0 48px; }
+      .skills, .item { grid-template-columns: 1fr; gap: 4px; }
+      .skills dd { margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="wrap">
+      <a href="#top" class="logo">Seokmin Son</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li class="hide-sm"><a href="#skills">Skills</a></li>
+        <li class="hide-sm"><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- Hero -->
+    <div class="hero">
+      <p class="eyebrow">Computer Programming Student · Web and Mobile Development</p>
+      <h1>Seokmin Son<span>손석민</span></h1>
+      <p class="lead">Computer programming student building web and mobile applications.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="https://github.com/Seokmin-Son" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="mailto:tjrals9196@gmail.com">Email Me</a>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p>
+        Hi, I’m Seokmin Son. I’m studying Computer Programming at LaSalle College in Montreal.
+        At school, I’ve learned to build applications and websites using C# and JavaScript and
+        work with databases using SQL. I’d like to apply what I’ve learned on real projects and
+        keep growing as a developer.
+      </p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+
+        <article class="project">
+          <div class="project-head">
+            <h3>QuizNest <small>— Android Quiz App</small></h3>
+            <span class="date">Fall 2026</span>
+          </div>
+          <p>An Android app where users can browse quiz categories, answer questions, and view their scores.</p>
+          <p class="role"><strong>My role:</strong> Built the quiz-taking flow, including category and quiz selection, answer submission, and scoring. Also worked on question management and validation.</p>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">Android Studio</span><span class="tag">XML</span><span class="tag">Material Components</span>
+          </div>
+          <!-- Add links if public. Example:
+          <div class="project-links">
+            <a href="https://github.com/Seokmin-Son/REPO" target="_blank" rel="noopener">View on GitHub →</a>
+          </div> -->
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>TableTap <small>— Restaurant Ordering System</small></h3>
+            <span class="date">Fall 2026</span>
+          </div>
+          <p>A tablet-based restaurant ordering system with a customer ordering interface and an administrator area.</p>
+          <p class="role"><strong>My role:</strong> Worked on the administrator side and implemented the admin login and sign-up screens.</p>
+          <div class="tags">
+            <span class="tag">C#</span><span class="tag">ASP.NET Core MVC</span><span class="tag">Razor Views</span><span class="tag">JavaScript</span><span class="tag">Firebase Authentication</span>
+          </div>
+          <!-- <div class="project-links"><a href="#" target="_blank" rel="noopener">View on GitHub →</a><a href="#" target="_blank" rel="noopener">Live Demo →</a></div> -->
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>Huffman Coding <small>— Text Compression</small></h3>
+            <span class="date">May 2026</span>
+          </div>
+          <p>A console application that demonstrates Huffman coding by assigning shorter binary codes to characters that appear more frequently.</p>
+          <p class="role"><strong>My role:</strong> Implemented the encoding logic and demonstrated it using the phrase “HAPPY MIND HAPPY LIFE.”</p>
+          <div class="tags">
+            <span class="tag">C#</span><span class="tag">.NET Console</span>
+          </div>
+          <!-- <div class="project-links"><a href="#" target="_blank" rel="noopener">View on GitHub →</a></div> -->
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>LibraryDB <small>— Desktop Database Application</small></h3>
+            <span class="date">September 2025</span>
+          </div>
+          <p>A Windows desktop application built for a library database project.</p>
+          <p class="role"><strong>My role:</strong> Built the desktop interface using Windows Forms and worked on the application’s connection to the database.</p>
+          <div class="tags">
+            <span class="tag">C#</span><span class="tag">Windows Forms</span>
+          </div>
+          <!-- <div class="project-links"><a href="#" target="_blank" rel="noopener">View on GitHub →</a></div> -->
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>Healthcare Management Database</h3>
+            <span class="date">April–May 2025</span>
+          </div>
+          <p>A relational database designed to organize healthcare management records.</p>
+          <p class="role"><strong>My role:</strong> Designed and created relational tables in Oracle for the database project.</p>
+          <div class="tags">
+            <span class="tag">SQL</span><span class="tag">Oracle Database XE</span>
+          </div>
+          <!-- <div class="project-links"><a href="#" target="_blank" rel="noopener">View on GitHub →</a></div> -->
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills &amp; Tools</h2>
+      <dl class="skills">
+        <dt>Programming</dt>
+        <dd>C#, Java, JavaScript, PHP, Swift, SQL</dd>
+        <dt>Web</dt>
+        <dd>HTML, CSS, ASP.NET Core MVC, Razor Views, Laravel</dd>
+        <dt>Mobile &amp; Desktop</dt>
+        <dd>Android Studio, Android XML layouts, Material Components, Windows Forms</dd>
+        <dt>Databases &amp; Auth</dt>
+        <dd>Oracle Database XE, SQL Server, Firebase Authentication</dd>
+        <dt>Dev Tools</dt>
+        <dd>Git, GitHub, Visual Studio</dd>
+      </dl>
+    </section>
+
+    <!-- Education & Experience -->
+    <section id="experience">
+      <h2>Education &amp; Experience</h2>
+      <div class="timeline">
+        <div class="item">
+          <div class="when">Sept 2024 – Present</div>
+          <div>
+            <h3>LaSalle College — Computer Programming</h3>
+            <div class="where">Montreal, QC</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="when">Dec 2022 – Jun 2024</div>
+          <div>
+            <h3>Republic of Korea Marine Corps — Military Service</h3>
+            <div class="where">South Korea</div>
+            <p>Completed military service and developed discipline, teamwork, and the ability to stay focused under pressure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>I’m open to internships, projects, and feedback. Feel free to reach out.</p>
+      <ul class="contact-list">
+        <li><span class="label">Email</span><a href="mailto:tjrals9196@gmail.com">tjrals9196@gmail.com</a></li>
+        <li><span class="label">GitHub</span><a href="https://github.com/Seokmin-Son" target="_blank" rel="noopener">github.com/Seokmin-Son</a></li>
+        <!-- Replace with your LinkedIn URL, then remove the comment markers:
+        <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/YOUR-ID" target="_blank" rel="noopener">linkedin.com/in/YOUR-ID</a></li>
+        -->
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> Seokmin Son</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
